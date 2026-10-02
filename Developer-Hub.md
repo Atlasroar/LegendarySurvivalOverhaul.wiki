@@ -1,15 +1,18 @@
 # Developer Hub
 
-This section is for Java mod developers, pack authors, and maintainers. It describes the **Fabric 1.20.1 implementation shipped in v2.3.0**, not Forge APIs or a newer Fabric networking/config API.
+This section is for Java mod developers, pack authors, and maintainers. It describes the **Fabric 1.20.1 implementation shipped in v2.6.4**, not Forge APIs or a newer Fabric networking/config API.
 
 ## Recommended reading order
 
 1. [Build and Work Plan](Development-and-Work-Plan): toolchain, validation, supported scope.
 2. [Architecture and APIs](Architecture-and-APIs): initialization, persistent state, networking and configuration.
-3. [Datapack Customization](Datapack-Customization) and [Schema Reference](Datapack-Schema-Reference): practical pack development.
-4. [Air Internals](Air-System-Internals) and [Trinkets Internals](Trinkets-Integration-Internals): feature-level implementation.
-5. [Air and Slot Recipes](Datapack-Air-and-Slot-Recipes): custom dimension and accessory examples.
-6. [Credits and Licenses](Credits-and-Licenses): redistribution obligations before copying code/assets.
+3. [Internal Jars and Dependencies](Internal-Jars-and-Dependencies): what's bundled, required, and optional, and why.
+4. [Datapack Customization](Datapack-Customization) and [Schema Reference](Datapack-Schema-Reference): practical pack development.
+5. [Air Internals](Air-System-Internals) and [Trinkets Internals](Trinkets-Integration-Internals): feature-level implementation.
+6. [Client Input and Keybindings](Client-Input-and-Keybindings) and [Compatibility Hook Internals](Compatibility-Hook-Internals): worked examples of recent subsystems, each citing the PRs that introduced them.
+7. [Air and Slot Recipes](Datapack-Air-and-Slot-Recipes): custom dimension and accessory examples.
+8. [Pull Request Changelog](Pull-Request-Changelog): every merged PR, grouped by subsystem, for methodology/history lookups.
+9. [Credits and Licenses](Credits-and-Licenses): redistribution obligations before copying code/assets.
 
 ## Source map
 
@@ -26,6 +29,7 @@ The active branch is [`lso-fabric-1-20-1`](https://github.com/Atlasroar/Legendar
 | `common/listeners/` | Server datapack parsing/loading |
 | `common/events/` | Fabric callbacks, equipment hooks and air tick logic |
 | `common/integration/trinkets/` | Equipped-item lookup and configurable slot rules |
+| `registry/KeyMappingRegistry` | Keybind registration and save-file (`options.txt`) migration; see [Client Input and Keybindings](Client-Input-and-Keybindings) |
 | `network/` and `client/network/` | Request packets and dataset synchronization |
 | `mixin/` | Focused replacements for Forge hooks at vanilla call sites |
 | `src/main/resources` | Metadata, mixin config, hand-maintained resources and notices |

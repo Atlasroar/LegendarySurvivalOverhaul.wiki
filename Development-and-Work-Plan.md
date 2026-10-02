@@ -51,8 +51,16 @@ Before restoring an excluded integration, inspect build exclusions and registrat
 | Optional sulfur-cave ambient air | Implemented in v2.3.0 for Backport 1.2 development branch; user reported beta.1 air behavior works |
 | Respirator Nausea prevention | Revised for v2.3.0 to block new Nausea from any source, with tooltip and toggle; isolated server assertions passed |
 | SemVer and obsolete branch/PR cleanup | Completed |
-| LevelZ health compatibility | Implemented; death-respawn heal deferred by one tick so LevelZ's max-health attribute bonus is never overwritten or read early; confirmed in-game: health bonus remains stable after death |
-| HardcoreLite-inspired Enchanted Golden Apple / death heart-loss | Implemented in v2.5.0; item-specific Shield Health bonus + Heart Container repair for Enchanted Golden Apple, death heart-loss with a non-spectator floor; LevelZ's level-based health floor intentionally takes precedence; confirmed in-game with and without LevelZ installed |
+| LevelZ health compatibility | Implemented; death-respawn heal deferred by one tick so LevelZ's max-health attribute bonus is never overwritten or read early; confirmed in-game: health bonus remains stable after death ([#34](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/34), [#35](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/35)) |
+| HardcoreLite-inspired Enchanted Golden Apple / death heart-loss | Implemented in v2.5.0; item-specific Shield Health bonus + Heart Container repair for Enchanted Golden Apple, death heart-loss with a non-spectator floor; LevelZ's level-based health floor intentionally takes precedence; confirmed in-game with and without LevelZ installed ([#36](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/36), [#37](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/37)) |
+| Item Descriptions, Mod Descriptions, and Field Guide compatibility | Implemented in v2.6.0 via lang-file `lore.legendarysurvivaloverhaul.*` entries and a datapack-only Field Guide "LSO Flora" category; no compile-time dependency required ([#38](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/38)) |
+| Field Guide flora tab icon | Replaced placeholder design with a sepia-toned recolor of the real Sun Fern Leaf sprite in v2.6.1 ([#39](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/39)) |
+| Flora item "Uses:" descriptions | Added crafting-purpose text to flora `lore.*` entries in v2.6.2, surfaced via Item Descriptions and Field Guide's prefilled notes ([#40](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/40)) |
+| Left Shift keybind hijack fix | Root-caused to vanilla `KeyMapping.MAP` holding one binding per physical key; default changed to unbound (v2.6.3, [#42](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/42)) and existing `options.txt` saves migrated at runtime (v2.6.4, [#43](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/43)); user-confirmed fixed in-game. See [Client Input and Keybindings](Client-Input-and-Keybindings) |
+
+## Developer wiki
+
+The Coders and Pack Authors section of the GitHub Wiki was overhauled to add code-level internals pages ([Internal Jars and Dependencies](Internal-Jars-and-Dependencies), [Client Input and Keybindings](Client-Input-and-Keybindings), [Compatibility Hook Internals](Compatibility-Hook-Internals), [Pull Request Changelog](Pull-Request-Changelog)) with direct PR citations for methodology, and to refresh version references through v2.6.4. The Players section was left untouched.
 
 ## Open validation
 
