@@ -4,7 +4,7 @@ This page distinguishes implemented paths from general compatibility assumptions
 
 ## Libraries
 
-Fabric API, Fzzy Config, Fabric Language Kotlin, and Trinkets are required. Cardinal Components base/entity modules are bundled. See [Installation and Upgrading](Installation-and-Upgrading) for versions.
+Fabric API is required. Cardinal Components base/entity and NightConfig core/TOML are bundled. Starting with v3.0.0, **Fzzy Config and Trinkets are strongly recommended, not required**; Fabric Language Kotlin is also optional for LSO. v2.8.1 and earlier still require all three. Fzzy Config's own Kotlin dependency must still be installed if you choose to install Fzzy Config. See [Installation and Upgrading](Installation-and-Upgrading) for versions.
 
 Forge Config API Port is only needed by older LSO versions, or by other installed mods that still depend on it.
 
@@ -26,6 +26,10 @@ For tropical Serene Seasons cards, enable **Tropical Seasons Enabled** as well a
 
 ## Explicitly excluded or not required
 
+v3.0.0 removes bundled datapack compatibility for Alex's Mobs, Atmospheric, Better End Forge, Born in Chaos, BYG, Call of Yucatan (`call_of_yucutan`), Cataclysm, Crabber's Delight, Create, Create Confectionery, Crockpot, Curios, Decorative Blocks, Endergetic, Farmer's Respite, Hearth and Harvest, Seasonals, Survival Instinct, TerraFirmaCraft, Upgrade Aquatic, Valhelsia Structures, Wardrobe, and Quark, including Quark's asset overrides. Unused Forge loot modifiers and biome modifiers are removed; retained recipes use Fabric-compatible tags and NBT ingredients. Farmer's Delight **Refabricated** (`farmersdelight`) and Fabric BetterEnd (`betterend`) data remain supported.
+
+The `data/forge` compatibility namespace is also removed. This cleanup removes LSO's bundled survival-value/asset support; it does not mean every listed mod is categorically incompatible or unavailable on Fabric.
+
 | Mod/workflow | Status |
 | --- | --- |
 | Origins | Original adapter intentionally unsupported in this Fabric port. |
@@ -38,7 +42,7 @@ For tropical Serene Seasons cards, enable **Tropical Seasons Enabled** as well a
 
 ## Trinkets and integrated Thin Air
 
-Trinkets is the accessory API, not Curios. **LSO - Trinkets** customizes allowed slots for eight LSO accessories. It does not create slot types or change other mods' items. The Respirator/face mask is excluded; its existing face-slot behavior remains.
+When installed, Trinkets is the accessory API, not Curios. **LSO - Trinkets** customizes allowed slots for eight LSO accessories. It does not create slot types or change other mods' items. Without Trinkets there are no accessory slots or auto-equipping; held-item effects still work. Existing head-slot breathing-equipment checks are retained, but this does not add a vanilla equip path for the Respirator. The Respirator/face mask is excluded from configurable accessory slots; its existing face-slot behavior remains when Trinkets is installed.
 
 Custom Trinkets slot datapacks work only when the type exists and is assigned to players. While Use Configured Slots is enabled, the configured lists own those eight items' acceptance rather than their normal item tags. Disable it for tag-based pack control. See [Trinkets Configuration](Trinkets-Configuration) and [slot recipes](Datapack-Air-and-Slot-Recipes).
 
@@ -101,7 +105,7 @@ The user tested beta.1 biome/air behavior in-game successfully. Mask protection 
 
 ## Hydration datapack support for Let's Do + Farmer's Delight (v2.8.0)
 
-LSO's Thirst system already loads cross-mod hydration/saturation values from reloadable JSON resources at `data/<mod id>/thirst/consumables/<item id>.json` (and `data/<mod id>/thirst/blocks/<block id>.json` for drinkable blocks like kegs or sinks). Each file is a plain data array — `[{"hydration": <int>, "saturation": <float>, "effects": [...], "properties": {...}}]` — keyed by the target mod's own namespace and item/block path, so it only activates when that mod is actually installed (`FabricLoader.isModLoaded(namespace)`), and is otherwise inert. No Java dependency, mixin, or compile-time reference to the target mod is required; this is why the feature is described as a "datapack" — it ships as resources, not code.
+LSO's Thirst system loads cross-mod hydration/saturation values from reloadable JSON resources at `data/<mod id>/legendarysurvivaloverhaul/thirst/consumables/<item id>.json` (and `data/<mod id>/legendarysurvivaloverhaul/thirst/blocks/<block id>.json` for drinkable blocks like kegs or sinks). Each file is a plain data array — `[{"hydration": <int>, "saturation": <float>, "effects": [...], "properties": {...}}]` — keyed by the target mod's own namespace and item/block path, so it only activates when that mod is actually installed (`FabricLoader.isModLoaded(namespace)`), and is otherwise inert. No Java dependency, mixin, or compile-time reference to the target mod is required; this is why the feature is described as a "datapack" — it ships as resources, not code.
 
 v2.8.0 adds hydration coverage, ported from LSO's existing (pre-Fabric-port) value set for these same mods, for:
 

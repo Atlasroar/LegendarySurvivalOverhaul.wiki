@@ -86,6 +86,21 @@ See [Compatibility Hook Internals](Compatibility-Hook-Internals) for the resulti
 
 See [Client Input and Keybindings](Client-Input-and-Keybindings) for the full root-cause analysis and migration pattern — this is the most detailed worked methodology example on the wiki and a good template for diagnosing future platform-level bugs.
 
+## Recent releases and compatibility cleanup
+
+| PR | Title |
+| --- | --- |
+| [#44](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/44) | Replace stock Forge MDK LICENSE.txt/CREDITS.txt with LGPL-2.1 and project credits |
+| [#45](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/45) | Drop unneeded express-authorization clause for Fuzs's Thin Air credit |
+| [#46](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/46) | Modernize issue templates for Fabric 1.20.1 support |
+| [#47](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/47) | Add WandererZ compatibility (LevelZ max-health timing + SpoiledZ opt-out for drinks) |
+| [#48](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/48) | Release v2.7.0 |
+| [#49](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/49) | Add hydration datapack support for 8 Let's Do / Farmer's Delight mods (v2.8.0) |
+| [#50](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/50) | Fix temperature overlay washout and release v2.8.1 |
+| [#51](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/51) | Release v3.0.0: optional integrations and compatibility cleanup |
+
+See [Compatibility Hook Internals](Compatibility-Hook-Internals), [Internal Jars and Dependencies](Internal-Jars-and-Dependencies), and [Releases and Versioning](Releases-and-Versioning) for the current behavior, dependency boundaries, and migration notes.
+
 ## Using this index
 
 Each PR title is exactly as merged; open the PR itself for the full description, diff, and any review discussion. When writing a new internals page or updating an existing one, link the specific PR(s) that introduced the behavior you're documenting rather than only describing the current state — this preserves the reasoning for future maintainers, per this wiki's methodology-first convention.

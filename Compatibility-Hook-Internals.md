@@ -15,6 +15,14 @@ if (LegendarySurvivalOverhaul.sereneSeasonsLoaded) {
 
 LevelZ, HardcoreLite-inspired mechanics, Item Descriptions, and Field Guide below go a step further: they require **no presence check and no compile-time dependency at all**, because they only communicate through vanilla attributes, Minecraft's lang-file conventions, or Field Guide's own pure-data auto-populate strategy.
 
+## Optional libraries and compatibility cleanup (v3.0.0, PR #51)
+
+[#51](https://github.com/Atlasroar/LegendarySurvivalOverhaul/pull/51) makes Trinkets, Fzzy Config, and Kotlin optional. `WearableTrinketItem` extends vanilla `Item`; the guarded `TrinketsIntegration.register()` attaches API-linked `WearableTrinket` adapters only when Trinkets is present. `TrinketsUtil` keeps supported hand/head checks without loading missing API types. This does not create accessory slots or a new vanilla Respirator equip path.
+
+Nine dependency-free configuration schemas own defaults and validation. Bundled NightConfig handles TOML files, and LSO synchronizes eight gameplay configs independently of the optional Fzzy editor. Fzzy adapters remain isolated under `config.fzzy`; installing Fzzy still requires Kotlin for Fzzy itself. See [Architecture and APIs](Architecture-and-APIs#config-layer) and [Internal Jars and Dependencies](Internal-Jars-and-Dependencies).
+
+The same PR removes the requested compatibility namespaces/generators/defaults and Quark assets while retaining Refabricated and Fabric BetterEnd data. Refreshing, Purity, and Reservoir share `CanteenEnchantment` applicability/treasure/trade rules. `EnchantmentHelperMixin` also filters them from unrelated level-enchanted loot, because that vanilla path checks the broad enchantment category instead of `canEnchant`.
+
 ## LevelZ: deferred death-respawn heal (PR #34/#35)
 
 [LevelZ](https://github.com/Globox1997/LevelZ/tree/1.20) grants its own level-based bonus to the vanilla `generic.max_health` attribute via its own `AttributeModifier`. LSO's health overhaul adds its own max-health delta as a single fixed-UUID modifier on the same attribute, so the two stack correctly regardless of load order — **except** on death respawn, where ordering between two independent mods' Fabric API listeners is not guaranteed.
