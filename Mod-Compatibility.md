@@ -122,6 +122,26 @@ v2.8.0 adds hydration coverage, ported from LSO's existing (pre-Fabric-port) val
 
 None of these mods' items declare vanilla `FoodProperties`-driven Thirst by themselves — LSO's values are additive data, not an override of anything the target mod ships. Uninstalling any of these mods makes its datapack entries simply unused; nothing in LSO depends on them being present.
 
+## Immersive Weathering storms (v3.1.0)
+
+v3.1.0 optionally supports **Atlasroar's [Immersive Weathering 2.5.0+ Fabric 1.20.1 fork](https://github.com/Atlasroar/Immersive-Weathering)**. IW is neither bundled nor required; install its own Moonlight/Fabric dependencies if choosing it. Older IW versions leave the adapter disabled with a warning.
+
+Enable `temperatureEnabled` and the independent, default-enabled `immersiveWeatheringStormsEnabled` in `temperature.toml`. The optional Fzzy editor exposes the same toggle. v3.1.0 has 263 settings across nine configs; v3.0.0 had 262.
+
+| Exposure | LSO behavior | Drink protection |
+| --- | --- | --- |
+| Snowstorm | Drive the target to frostbite (5) or colder, with cooling steps at 2x the normal rate; apply Cold Hunger during exposure | Hot Drink (`legendarysurvivaloverhaul:hot_drink`) blocks both storm penalties |
+| Sandstorm, regular or red | Drive the target to heatstroke (35) or hotter, with heating steps at 2x the normal rate; apply Heat Thirst during exposure | Cold Drink (`legendarysurvivaloverhaul:cold_drink`) blocks both storm penalties |
+| Actual freezing-wind hit | Apply/refresh Cold Hunger for 200 game ticks (10 seconds) from the last hit; keep IW's push/Slowness behavior | Hot Drink does not block this separate hit penalty |
+
+Storm detection uses IW's real weather/biome/config predicates, not particles. Snow requires IW-enabled snowstorms during snowy-biome thunder; ordinary snowfall does not qualify. Sand uses IW's tagged dry-biome rain conditions and yields when IW yields to Scorchful. IW's presentation yielding to Immersive Storms does not disable snowstorm gameplay.
+
+**Shelter:** every column in a centered 3x3 horizontal area needs a block that obstructs skylight within the first 10 block positions above the player's eye block. All nine columns must qualify; heights can differ. A single uncovered corner, a roof above that limit, or skylight-transparent glass does not count. This deliberately replaces IW's single-column sky-exposure check for LSO's storm penalties. It does not prevent an actual freezing-wind collision from causing its separate penalty.
+
+Storm penalties stop when sheltered, out of the storm, or protected by the matching drink. General temperature and matching cold/heat immunity are respected; Creative/Spectator are excluded. Existing body temperature does not reset: ordinary frostbite/heatstroke effects can still apply after leaving a storm. Ambient secondary-effect toggles do not disable this independent integration. Finite wind hunger survives temperature updates, storm overlap, and capability saves instead of being removed early.
+
+Dedicated-server assertions pass with IW absent and with the real 2.5.0/Moonlight mods installed, covering the rate, targets, shelter boundaries, drinks, toggles, and a real wind hit. See `test-runtime/weathering-storms/README.md`. Client visuals and separate-client multiplayer remain unverified.
+
 ## Future integrations
 
 Additional mod support is the next development phase. Targets and desired interactions must be selected before implementation. New adapters should remain optional where possible and preserve behavior without the target mod installed.

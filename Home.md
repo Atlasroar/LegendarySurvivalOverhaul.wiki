@@ -6,7 +6,7 @@
 
 *Original LSO feature image from the [LSO Modrinth project](https://modrinth.com/mod/legendary-survival-overhaul); artwork and screenshots credited to the upstream project.*
 
-The latest full release is [**v3.0.0**](https://github.com/Atlasroar/LegendarySurvivalOverhaul/releases/tag/v3.0.0): Minecraft 1.20.1, Fabric, Java 17. It includes **262 settings across nine configs**, canteen-only loot enchantments, the confirmed freezing/heat overlay fix, and compatibility-data cleanup retaining Farmer's Delight Refabricated and Fabric BetterEnd. Existing biome/air, health, flora, and keybind improvements remain included.
+The latest full release is [**v3.1.0**](https://github.com/Atlasroar/LegendarySurvivalOverhaul/releases/tag/v3.1.0): Minecraft 1.20.1, Fabric, Java 17. It adds optional Atlasroar Immersive Weathering storm/wind penalties, drink protection, and 3x3 shelter detection. It includes **263 settings across nine configs**, canteen-only loot enchantments, the confirmed freezing/heat overlay fix, and compatibility-data cleanup retaining Farmer's Delight Refabricated and Fabric BetterEnd. Existing biome/air, health, flora, and keybind improvements remain included.
 
 **Fzzy Config and Trinkets are strongly recommended, not required.** Configuration files work without Fzzy; installing its editor still requires Fabric Language Kotlin. Accessory slots and the Respirator's face-slot equip path require Trinkets. See [Installation and Upgrading](Installation-and-Upgrading) before updating from 2.x.
 
@@ -47,7 +47,7 @@ The latest full release is [**v3.0.0**](https://github.com/Atlasroar/LegendarySu
 
 The tracked Fabric gameplay port and air fixes are complete. Survival systems and air equipment were tested in single-player across the Overworld, Nether, and End. Air/Trinkets config prereleases were followed by user-directed full releases. Real-server assertions exercised migration, profiles, slot restrictions, and equipment boundaries.
 
-For v3.0.0, configuration regressions, all 262 editor bindings, packaged-resource checks, and dedicated-server assertions with the optional libraries absent and installed pass. The user confirmed the temperature-overlay fix in-game. Actual multiplayer packet flow, editor interaction, and a real Farmer's Delight Refabricated installation remain unverified; its resource fixture uses a synthetic loader alias.
+For v3.1.0, configuration regressions and all 263 editor bindings pass, along with packaged-resource checks and dedicated-server assertions with real IW 2.5.0/Moonlight present and absent. v3.0.0 assertions covered the optional editor/accessory libraries present and absent. The user confirmed the temperature-overlay fix in-game. Storm client visuals, separate-client multiplayer, actual config packet flow, editor interaction, and a real Farmer's Delight Refabricated installation remain unverified; its resource fixture uses a synthetic loader alias.
 
 Broader multiplayer scenarios, operator permissions/config synchronization, and interactions with untested mods remain open. A full release is not a claim that every config combination or datapack has been tested.
 

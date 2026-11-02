@@ -1,6 +1,6 @@
 # Internal Jars and Dependencies
 
-This page describes **v3.0.0**: what ships inside the LSO JAR, what must be installed alongside it, and what is optional. Check [`build.gradle`](https://github.com/Atlasroar/LegendarySurvivalOverhaul/blob/lso-fabric-1-20-1/build.gradle) for build/packaging declarations and [`fabric.mod.json`](https://github.com/Atlasroar/LegendarySurvivalOverhaul/blob/lso-fabric-1-20-1/src/main/resources/fabric.mod.json) for runtime requirements. v2.8.1 and earlier required Trinkets, Fzzy Config, and Kotlin; v3.0.0 does not.
+This page describes **v3.1.0**: what ships inside the LSO JAR, what must be installed alongside it, and what is optional. Check [`build.gradle`](https://github.com/Atlasroar/LegendarySurvivalOverhaul/blob/lso-fabric-1-20-1/build.gradle) for build/packaging declarations and [`fabric.mod.json`](https://github.com/Atlasroar/LegendarySurvivalOverhaul/blob/lso-fabric-1-20-1/src/main/resources/fabric.mod.json) for runtime requirements. v2.8.1 and earlier required Trinkets, Fzzy Config, and Kotlin; v3.0.0+ does not.
 
 ## How to read `build.gradle`'s dependency block
 
@@ -83,6 +83,12 @@ Trinkets support arrived in [#7](https://github.com/Atlasroar/LegendarySurvivalO
 This pattern — `modCompileOnly` plus a `LegendarySurvivalOverhaul.<mod>Loaded` boolean gate at the call site — is the established way to add an optional integration in this codebase. See [Architecture and APIs](Architecture-and-APIs) and [Mod Compatibility](Mod-Compatibility) for the equivalent **non-compile-time** integrations (LevelZ, HardcoreLite-inspired mechanics, Item Descriptions, Field Guide), which don't even need a compile-time dependency because they only communicate through vanilla attributes, lang-file conventions, or pure data files — see [Compatibility Hook Internals](Compatibility-Hook-Internals) for those.
 
 The v3.0.0 compatibility-data removal does not remove Farmer's Delight Refabricated or Fabric BetterEnd support. Check the [explicit removal list](Mod-Compatibility#explicitly-excluded-or-not-required) rather than assuming every Fabric mod has a bundled adapter.
+
+## Optional storm adapter (v3.1.0)
+
+v3.1.0 also compiles against Atlasroar's Immersive Weathering 2.5.0 and Moonlight (`curse.maven:selene-499980:5619072`), both `modCompileOnly` with transitive dependencies disabled. Neither mod is bundled or required. Moonlight supplies IW's inherited block types so Loom can remap the upstream mod correctly; it is not an LSO runtime dependency. Players choosing IW must install IW's own required dependencies.
+
+An absence/version-safe availability check guards the API adapter, and the optional mixin plugin skips the freezing-wind mixin without compatible IW. The isolated fixture in `test-runtime/weathering-storms` adds the real mods to its server runtime only with `-PwithWeathering`; normal development runs do not automatically install them. See [Mod Compatibility](Mod-Compatibility#immersive-weathering-storms-v310) for behavior and validation limits.
 
 ## Platform/version table
 

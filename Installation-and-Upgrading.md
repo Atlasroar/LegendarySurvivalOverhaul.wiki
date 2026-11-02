@@ -1,6 +1,6 @@
 # Installation and Upgrading
 
-## Requirements for v3.0.0
+## Requirements for v3.1.0
 
 | Component | Requirement |
 | --- | --- |
@@ -25,7 +25,13 @@ LSO can run without Trinkets, Fzzy Config, or Fabric Language Kotlin. Configurat
 
 For a dedicated server, install LSO and its required server-compatible dependencies there as well. Do not install the client-only Mod Menu on the server. Broader dedicated-server gameplay testing remains open.
 
-## Upgrade to 3.0.0
+## Upgrade to 3.1.0
+
+Back up worlds and configs, then replace the old LSO jar. No new required dependencies are added. To enable the optional storm mechanics, install Atlasroar's Immersive Weathering 2.5.0+ for Fabric 1.20.1 with IW's own required dependencies, including Moonlight. Older IW builds leave the adapter disabled with a warning.
+
+Existing temperature configs acquire the default-enabled `immersiveWeatheringStormsEnabled` setting; set it to `false` to keep IW's own weather behavior without LSO storm/wind penalties. The integration also requires `temperatureEnabled`. See [storm compatibility](Mod-Compatibility#immersive-weathering-storms-v310) for shelter and drink protection.
+
+## Upgrade to 3.0.0 or later from 2.x
 
 Back up worlds and configs, then replace the old LSO jar. Existing TOML files are retained. The major version marks changed dependency requirements and removed bundled integrations; see [Mod Compatibility](Mod-Compatibility) for the full removal list. Farmer's Delight Refabricated and Fabric BetterEnd data remain.
 
