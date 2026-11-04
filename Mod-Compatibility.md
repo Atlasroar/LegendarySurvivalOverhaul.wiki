@@ -87,6 +87,13 @@ Both features are fully config-driven (Fzzy Config) and can be disabled or tuned
 
 ## Item Descriptions, Mod Descriptions, Field Guide, and Immersive Overlays (v2.6.0)
 
+**Added in v3.2.1:** Crimson and Warped Lilies join the existing LSO Flora
+category through the additive `fieldguide:plants` block tag. This makes
+their custom block class eligible for the existing
+`mod_plants:legendarysurvivaloverhaul` strategy without replacing other
+mods' plant entries. Existing lily lore supplies notes about soaking,
+water harvesting and refill substrates. Field Guide remains optional.
+
 [Item Descriptions](https://github.com/cassiancc/Item-Descriptions) shows a per-item/block description when holding Ctrl, driven entirely by lang-file entries in the form `lore.<namespace>.<id>`. LSO ships its own `lore.legendarysurvivaloverhaul.*` entries for every item and block it registers, so descriptions appear automatically with just Item Descriptions installed — no LSO-specific dependency, patch, or [Mod Descriptions](https://github.com/cassiancc/Mod-Descriptions) resource pack entry is required (Item Descriptions prefers a mod's own translations when present).
 
 [Field Guide](https://github.com/evanbones/Field-Guide) is a purely client-side spyglass-scanning mod for entities, blocks and multiblock structures; it does not hook into LSO at all, so there is no conflict. LSO does not register any custom `EntityType`, so none of its content is scanned by default. LSO ships its own Field Guide datapack entry, `data/legendarysurvivaloverhaul/fieldguide/categories/flora.json`, which adds a dedicated "LSO Flora" category (named via `category.legendarysurvivaloverhaul.fieldguide.flora` in the lang file) auto-populated (`mod_plants:legendarysurvivaloverhaul`) with Sun Fern, Sun Fern (Gold), Ice Fern and Water Plant crops. This only takes effect when Field Guide is installed; it is otherwise unused and harmless. The tab icon (`assets/legendarysurvivaloverhaul/textures/gui/fieldguide/flora_icon.png`) is a sepia-toned recolor of the Sun Fern Leaf item sprite — same silhouette, remapped to Field Guide's own sepia tab-icon palette — since Field Guide binds category icons as raw GUI textures rather than rendering them through the item renderer, so a bare item ID or the item's true-color texture would not fit visually. The actual in-game item texture is untouched; this is a separate, standalone asset. Any LSO item appearing in a Field Guide entry automatically picks up LSO's Item Descriptions lore as its prefilled note, per Field Guide's own "Take notes" feature. As of v2.6.2, the flora seed/leaf/crop `lore.legendarysurvivaloverhaul.*` entries also state each plant's crafting use (e.g. Warm String, Cold String, drinkable Water Plant Bags), so this prefilled note tells players what the plant is for, not just what it is.
@@ -176,6 +183,66 @@ Source snapshots examined:
 [Thermoo](https://github.com/TheDeathlyCow/thermoo/tree/915def30a0374121e90485c0240001702b507aa5).
 Imported/adapted portions remain LGPL-3.0 with source mapping and license
 texts under `META-INF/licenses`; Thermoo code/assets are not copied.
+
+## Thermal and skating coexistence (v3.2.2)
+
+LSO keeps its own temperature/wetness state when Scorchful or Frostiful is
+installed. Detection logs a startup warning, not an automatic config change.
+To let their thermal system own temperature/wetness, stop the instance and
+set **both** `temperatureEnabled = false` and `wetnessEnabled = false` in
+LSO's `config/legendarysurvivaloverhaul/temperature.toml`. Setting only
+`wetCoolingRateMultiplier = 1` is not sufficient: the saturation-based
+target reduction remains. If LSO should own temperature instead, use the
+other mod's documented configuration to disable its overlapping mechanics;
+LSO does not edit another mod's settings.
+
+LSO lilies and skates remain separate registered items. Their counterparts
+from Scorchful/Frostiful do not automatically wet LSO players or count as
+LSO skates. Do not tag an upstream skate into both systems expecting a
+single movement implementation: both mods can then apply their own
+friction/walking/blade effects. No cross-mod wetness bridge is supplied.
+
+The skating hook modifies the friction result rather than exclusively
+redirecting the call. Its skating adjustment scales the incoming value,
+retaining other mods' friction multipliers; non-skating movement returns
+the incoming value unchanged. This reduces conflicts, but mods that replace
+the entire movement method still require individual testing.
+
+Gliding, ice particles and removal of the off-ice walking penalty share
+one surface predicate: `IceBlock` subclasses or
+`legendarysurvivaloverhaul:skateable_ice`. Defaults include `minecraft:ice`
+and optional `c:ice`, `c:ices`, `immersive_weathering:ice` tags and IW's
+`immersive_weathering:thin_ice` block. Missing optional mods/tags are valid.
+This covers vanilla frosted ice and IW thin ice in every crack state without
+changing vanilla's global ice tag. Thin ice retains IW's own cracking,
+breaking and melting behavior; skates do not make it safe or unbreakable.
+
+Other mods' entirely custom ice blocks that neither extend `IceBlock` nor
+use a recognized tag can be added by a datapack at
+`data/legendarysurvivaloverhaul/tags/blocks/skateable_ice.json`, with
+`"replace": false` and their block IDs in `"values"`. No name-based guessing
+is used, so ice-themed decorative/non-ice blocks do not become skateable
+merely because their names contain "ice".
+
+Player blade hits now use normal player-attack damage and respect vanilla
+PvP/team restrictions and Fabric damage cancellation hooks. This is not a
+claim that every claims/protection mod has been tested. Spectators cannot
+inflict blade damage; mobs retain mob-attack attribution.
+
+Lily contact and positive wetness API gains now check the same Sponge and
+mount protections used by ordinary wetness, plus per-player deactivation
+and Creative/Spectator mode. Immune contact can still burst/drain the plant;
+it simply cannot add wetness. Protected mounts retain normal drying of
+already accumulated wetness.
+
+Runtime assertions cover a synthetic competing friction redirect, player/
+mob damage attribution, vanilla PvP and team rules, a Fabric cancellation
+hook, held Sponge with libraries absent and a real equipped Trinkets
+Sponge. A loader-alias fixture checks Scorchful/Frostiful detection without
+their classes or automatic disabling. **Actual Scorchful/Frostiful together
+with LSO, arbitrary movement mods and multiplayer remain unverified.**
+The real IW 2.5.0/Moonlight server fixture additionally checks actual travel
+and absence of an off-ice penalty across all thin-ice block states.
 
 ## Future integrations
 
